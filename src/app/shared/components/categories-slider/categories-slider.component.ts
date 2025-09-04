@@ -1,0 +1,60 @@
+import { Component, OnInit } from '@angular/core';
+import { ICategory } from '../../../core/interfaces/icategory.interface';
+import { CategeoriesService } from '../../services/Catageories/categories.service';
+import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
+
+@Component({
+  selector: 'app-categories-slider',
+  imports: [CarouselModule],
+  templateUrl: './categories-slider.component.html',
+  styleUrl: './categories-slider.component.css'
+})
+export class CategoriesSliderComponent implements OnInit {
+  
+
+  constructor(private _CategeoriesService: CategeoriesService) {}
+allCategories!: ICategory[] 
+
+  CategoriesSliderObject: OwlOptions = {
+    loop: true,
+    mouseDrag: true,
+    touchDrag: true,
+    pullDrag: true,
+    dots: true,
+    navSpeed: 700,
+    autoplay:true,
+    margin: 10,
+    autoplaySpeed:200,
+    autoplayTimeout:100,
+    autoplayHoverPause:true,
+
+    navText: ['', ''],
+    responsive: {
+      0: {
+        items: 1
+      },
+      400: {
+        items: 2
+      },
+      740: {
+        items: 3
+      },
+      940: {
+        items: 6 
+      }
+    },
+    nav: false
+  };
+
+  ngOnInit(): void {
+    this._CategeoriesService.getAllCategories().subscribe({
+      next: (res) => {
+        this.allCategories = res.data;
+        console.log(res.data);
+      },
+      error: (err) => {
+        console.log(err);
+      }
+    });
+  }
+}

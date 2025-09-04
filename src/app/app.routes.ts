@@ -6,9 +6,9 @@ import { MainLayoutComponent } from './core/layouts/main-layout/main-layout.comp
 import { HomeComponent } from './features/components/home/home.component';
 import { NotfoundComponent } from './features/components/notfound/notfound.component';
 import { BrandsComponent } from './features/components/brands/brands.component';
-import { CategoriesComponent } from './features/components/categories/categories.component';
 import { CartComponent } from './features/components/cart/cart.component';
 import { ProductsComponent } from './features/components/products/products.component';
+import { CategoriesComponent } from './features/components/categories/categories.component';
 
 export const routes: Routes = [
 
@@ -20,13 +20,15 @@ export const routes: Routes = [
     ]},
 
     {path:'' , component:MainLayoutComponent , children:[
+         
         {path:'home' , component:HomeComponent , title:'Home'},
         {path:'brands' , component:BrandsComponent , title:'Home'},
         {path:'categories' , component:CategoriesComponent , title:'Home'},
         {path:'cart' , component:CartComponent , title:'Home'},
         {path:'products' , component:ProductsComponent , title:'Home'},
-        {path:'p_details/:p_id' , loadComponent: ()=> import('./features/components/p-details/p-details.component').then( c => c.PDetailsComponent) , title:'p-details'},
-         
+        {path:'p_details/:p_id/:slug' , loadComponent: ()=> import('./features/components/p-details/p-details.component').then( c => c.PDetailsComponent) , title:'product details'},
+        
+
     ]},
 
     {path:"**" , component:NotfoundComponent , title:'404'}

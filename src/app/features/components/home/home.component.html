@@ -1,42 +1,70 @@
 <section class="main-section">
-  ...
-</section>
 
-<section class="main-section">
-  ...
-</section>
-<section class="main-section">
-  <h1 class="section-head">
-   All Products
-  </h1>
-
-  <div class="container mx-auto">
-    <div class="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-6">
-      
-      @for (product of products; track product._id) {
-        <div class="outter p-3">
-          <div class="product p-3">
-            <div>
-              <img [src]="product.imageCover" class="w-full block" [alt]="product.title" />
-            </div>
-
-            <h1 class="text-emerald-400 font-extrabold">
-              Title: {{ product.title }}
-            </h1>
-            
-            <h2 class="text-emerald-400">
-              Price: {{ product.price }}
-            </h2>
-            
-            <h3 class="text-emerald-400">
-              Category: {{ product.category.name }}
-            </h3>
-          </div>
-        </div>
-      }
-
+  <div class="container w-[90%] mx-auto">
+  <div class="flex flex-wrap">
+    <div class="w-full sm:w-full md:w-1/2 lg:w-3/4">
+      <owl-carousel-o [options]="mainSliderObject">
+        <ng-template carouselSlide><img src="./images/img1.avif" class="h-80"> </ng-template>
+        <ng-template carouselSlide><img src="./images/img2.avif" class="h-80"> </ng-template>
+        <ng-template carouselSlide><img src="./images/img3.avif"class="h-80"> </ng-template>
+        <ng-template carouselSlide><img src="./images/img4.avif" class="h-80"> </ng-template>
+        <ng-template carouselSlide><img src="./images/img5.avif" class="h-80"> </ng-template>
+        <ng-template carouselSlide><img src="./images/img6.avif" class="h-80"> </ng-template>
+      </owl-carousel-o>
     </div>
+
+    <div class="w-full sm:w-full md:w-1/2 lg:w-1/4">
+<img src="./images/grocery-banner.png" class="h-40">
+<img src="./images/grocery-banner-2.jpeg" class="h-40">
+      </div>
+  </div>
+</div>
+</section>
+
+
+<section class="main-section"> <app-categories-slider></app-categories-slider> </section>
+<section class="p-4 my-5">
+  <div class="container w-[90%] mx-auto">
+    <h1 class="main-title">All categories</h1>
+    <owl-carousel-o [options]="  CategoriesSliderObject">
+      @for (category of categoriesData; track category._id) {
+        <ng-template carouselSlide>
+          <img 
+            [src]="category.image" 
+            class="w-full h-[250px]" 
+            [alt]="category.name" 
+          />
+        </ng-template>
+      }
+    </owl-carousel-o>
   </div>
 </section>
 
 
+
+
+
+
+
+<section class="main-section">
+
+  <h1 class="section-head">All products</h1>
+  <div class="container-auto">
+
+    <div class="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
+      @for (product of products; track product._id) {
+        <div class="outer p-3">
+          <div class="product p-2 " [routerLink]="['/p_details',product._id]">
+            <div>
+           <img [src]="product.imageCover" class="w-full block rounded-md" [alt]="product.title" />
+
+          </div>
+            <h1 class="text-emerald-400 font-extrabold ">{{ product.title.split('',3).join('') }}</h1>
+            <h2 class="text-emerald-400">Price: {{ product.price }}</h2>
+            <h3 class="text-emerald-400">Category: {{ product.category.name }}</h3>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

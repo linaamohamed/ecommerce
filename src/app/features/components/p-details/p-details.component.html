@@ -1,1 +1,31 @@
-<p>p-details works!</p>
+<div class="container-auto">
+  <div class="flex items-center flex-wrap">
+
+    <div class="w-full md:w-1/2 lg:w-1/4">
+      <owl-carousel-o [options]="customOptions">
+        @for (img of productDetails.images; track $index) {
+          <ng-template carouselSlide>
+            <img [src]="img" alt="Product image" />
+          </ng-template>
+        }
+      </owl-carousel-o>
+    </div>
+
+    <div class="w-full md:w-1/2 lg:w-3/4 p-4">
+      <h1 class="text-4xl font-bold my-3">{{ productDetails.title }}</h1>
+      <p class="font-medium my-3">{{ productDetails.description }}</p>
+      <h3 class="my-3">{{ productDetails.category.name }}</h3>
+
+      <div class="flex justify-between items-center">
+        <h2 class="text-lg font-bold">{{ productDetails.price }} EGP</h2>
+        <div>
+          <i class="fas fa-star rating-color"></i>
+          <span>{{ productDetails.ratingsAverage }}</span>
+        </div>
+      </div>
+      
+      <button class="text-white font-bold cursor-pointer my-3 bg-green-500 p-3 rounded-3xl w-full block hover:bg-green-300 duration-500">Add to Cart+</button>
+    </div>
+
+  </div>
+</div>
